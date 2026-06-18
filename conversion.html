@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONVERSIÓN</title>
+
+<style>
+body{
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+    background:#f5f5f7;
+    margin:0;
+    padding:20px;
+    color:#1d1d1f;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+h3{
+    margin-top:0;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-size:14px;
+    font-weight:500;
+}
+
+input{
+    width:100%;
+    box-sizing:border-box;
+    padding:12px;
+    margin-top:5px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:18px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    background:#000;
+    color:#fff;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>CONVERSIÓN</h1>
+
+<div class="card">
+<h3>Tasas de Cambio</h3>
+
+<label>
+1 USD = COP
+<input type="number" id="usdCop" step="0.0001">
+</label>
+
+<label>
+1 USD = DOP
+<input type="number" id="usdDop" step="0.0001">
+</label>
+
+<label>
+1 COP = DOP
+<input type="number" id="copDop" step="0.0000001">
+</label>
+
+<button onclick="guardarTasas()">Guardar Tasas</button>
+
+</div>
+
+<div class="card">
+
+<label>
+USD
+<input type="number" id="usd" placeholder="Ingrese dólares">
+</label>
+
+<label>
+COP
+<input type="number" id="cop" placeholder="Ingrese pesos colombianos">
+</label>
+
+<label>
+DOP
+<input type="number" id="dop" placeholder="Ingrese pesos dominicanos">
+</label>
+
+<button onclick="limpiar()">Limpiar</button>
+
+</div>
+
+</div>
+
+<script>
+
+const usd = document.getElementById('usd');
+const cop = document.getElementById('cop');
+const dop = document.getElementById('dop');
+
+const usdCop = document.getElementById('usdCop');
+const usdDop = document.getElementById('usdDop');
+const copDop = document.getElementById('copDop');
+
+function guardarTasas(){
+    localStorage.setItem('usdCop', usdCop.value);
+    localStorage.setItem('usdDop', usdDop.value);
+    localStorage.setItem('copDop', copDop.value);
+    alert('Tasas guardadas');
+}
+
+function cargarTasas(){
+    usdCop.value = localStorage.getItem('usdCop') || 4000;
+    usdDop.value = localStorage.getItem('usdDop') || 60;
+    copDop.value = localStorage.getItem('copDop') || 0.015;
+}
+
+function limpiar(){
+    usd.value='';
+    cop.value='';
+    dop.value='';
+}
+
+usd.addEventListener('input', function(){
+
+    let v = parseFloat(this.value) || 0;
+
+    let tasaUsdCop = parseFloat(usdCop.value);
+    let tasaUsdDop = parseFloat(usdDop.value);
+
+    cop.value = (v * tasaUsdCop).toFixed(2);
+    dop.value = (v * tasaUsdDop).toFixed(2);
+});
+
+cop.addEventListener('input', function(){
+
+    let v = parseFloat(this.value) || 0;
+
+    let tasaUsdCop = parseFloat(usdCop.value);
+    let tasaCopDop = parseFloat(copDop.value);
+
+    usd.value = (v / tasaUsdCop).toFixed(4);
+    dop.value = (v * tasaCopDop).toFixed(2);
+});
+
+dop.addEventListener('input', function(){
+
+    let v = parseFloat(this.value) || 0;
+
+    let tasaUsdDop = parseFloat(usdDop.value);
+    let tasaCopDop = parseFloat(copDop.value);
+
+    usd.value = (v / tasaUsdDop).toFixed(4);
+    cop.value = (v / tasaCopDop).toFixed(2);
+});
+
+cargarTasas();
+
+</script>
+
+</body>
+</html>
